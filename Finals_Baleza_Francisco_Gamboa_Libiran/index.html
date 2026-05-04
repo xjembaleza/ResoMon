@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Résomon: Sync &amp; Battle — Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<nav class="navbar">
+  <h1>Résomon: Sync &amp; Battle</h1>
+  <div class="nav-links">
+    <a href="index.html" class="active">QUIZ</a>
+    <a href="team.html">TEAM</a>
+    <a href="battle.html">BATTLE</a>
+    <a href="pokedex.html">POKéDEX</a>
+  </div>
+  <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+</nav>
+
+<main class="container">
+
+  <div id="quiz-panel">
+    <div class="quiz-header">
+      <h2>🔮 PERSONALITY QUIZ</h2>
+      <p>Answer 10 questions to discover your Pokémon type!</p>
+    </div>
+    <div id="quiz-container"></div>
+    <div id="quiz-result" class="hidden"></div>
+  </div>
+
+  <!-- RECOMMENDATIONS (shown after quiz) -->
+  <div id="recommendations-section" class="hidden">
+    <h3>✨ YOUR RECOMMENDED POKÉMON ✨</h3>
+    <p class="rec-subtitle">These 6 Pokémon match your personality type — add them to your team!</p>
+    <div id="rec-pokemon-grid" class="grid"></div>
+    <div style="text-align:center;margin-top:10px;">
+      <a href="team.html"><button class="btn">⭐ VIEW YOUR TEAM ⭐</button></a>
+    </div>
+  </div>
+
+</main>
+
+<div id="loading-spinner" class="loading hidden">
+  <div class="pokeball-loader"></div>
+  <p>Loading Pokémon data…</p>
+</div>
+<div id="error-message" class="error-message hidden"></div>
+
+<script src="api.js"></script>
+<script src="battle.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

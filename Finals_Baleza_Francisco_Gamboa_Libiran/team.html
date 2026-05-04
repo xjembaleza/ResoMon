@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Résomon: Sync &amp; Battle — Team</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Résomon: Sync &amp; Battle</h1>
+  <div class="nav-links">
+    <a href="index.html">QUIZ</a>
+    <a href="team.html" class="active">TEAM</a>
+    <a href="battle.html">BATTLE</a>
+    <a href="pokedex.html">POKéDEX</a>
+  </div>
+  <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+</nav>
+
+<main class="container">
+  <h2>⭐ YOUR POKÉMON TEAM</h2>
+
+  <div class="team-stats">
+    <span><span id="team-count">0</span> / 6 Pokémon</span>
+    <button id="clear-team-btn" class="btn-danger">🗑 Clear Team</button>
+  </div>
+
+  <div id="team-grid" class="grid"></div>
+
+  <div class="suggestions-box">
+    <div class="suggestions-header">
+      <h3>🎁 SUGGESTED POKÉMON</h3>
+      <button id="refresh-suggestions-btn" class="btn-refresh">🔄 REFRESH SUGGESTIONS</button>
+    </div>
+    <p>Based on your quiz result: <strong><span id="suggestions-type-label">—</span></strong></p>
+    <div id="suggestions-container" class="grid"></div>
+  </div>
+</main>
+
+<div id="loading-spinner" class="loading hidden">
+  <div class="pokeball-loader"></div>
+  <p>Fetching Pokémon…</p>
+</div>
+<div id="error-message" class="error-message hidden"></div>
+
+<script src="api.js"></script>
+<script src="battle.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

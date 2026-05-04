@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Résomon: Sync &amp; Battle — Battle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Résomon: Sync &amp; Battle</h1>
+  <div class="nav-links">
+    <a href="index.html">QUIZ</a>
+    <a href="team.html">TEAM</a>
+    <a href="battle.html" class="active">BATTLE</a>
+    <a href="pokedex.html">POKéDEX</a>
+  </div>
+  <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+</nav>
+
+<main class="container">
+  <h2>⚔️ BATTLE ARENA ⚔️</h2>
+
+  <div class="battle-setup">
+
+    <div class="team-preview">
+      <h3>🔥 YOUR TEAM</h3>
+      <div id="your-team-preview" class="mini-team-grid"></div>
+    </div>
+
+    <div class="vs-divider">VS</div>
+
+    <div class="opponent-select">
+      <h3>👾 CHOOSE OPPONENT</h3>
+      <select id="opponent-team-select">
+        <option value="fire">🔥 Fire Squad (Slugma, Arcanine…)</option>
+        <option value="water">💧 Water Squad (Blastoise, Gyarados…)</option>
+        <option value="grass">🌿 Grass Squad (Venusaur, Sceptile…)</option>
+        <option value="electric">⚡ Electric Squad (Pikachu, Luxray…)</option>
+        <option value="dark">🌑 Dark Squad (Umbreon, Tyranitar…)</option>
+        <option value="psychic">🔮 Psychic Squad (Mewtwo, Alakazam…)</option>
+        <option value="dragon">🐉 Dragon Squad (Dragonite, Garchomp…)</option>
+        <option value="fighting">🥊 Fighting Squad (Lucario, Machamp…)</option>
+        <option value="ghost">👻 Ghost Squad (Gengar, Chandelure…)</option>
+        <option value="steel">⚙️ Steel Squad (Metagross, Scizor…)</option>
+        <option value="ice">❄️ Ice Squad (Lapras, Articuno…)</option>
+        <option value="fairy">✨ Fairy Squad (Sylveon, Gardevoir…)</option>
+      </select>
+      <button id="start-battle-btn" class="btn-primary">⚡ START BATTLE ⚡</button>
+    </div>
+
+  </div>
+
+  <div id="battle-result" class="battle-result-container hidden"></div>
+  <div id="battle-log" class="battle-log"></div>
+</main>
+
+<div id="loading-spinner" class="loading hidden">
+  <div class="pokeball-loader"></div>
+  <p>Loading opponent data…</p>
+</div>
+<div id="error-message" class="error-message hidden"></div>
+
+<script src="api.js"></script>
+<script src="battle.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
