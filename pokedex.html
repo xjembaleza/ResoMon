@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Résomon: Sync &amp; Battle — Pokédex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Résomon: Sync &amp; Battle</h1>
+  <div class="nav-links">
+    <a href="index.html">QUIZ</a>
+    <a href="team.html">TEAM</a>
+    <a href="battle.html">BATTLE</a>
+    <a href="pokedex.html" class="active">POKéDEX</a>
+  </div>
+  <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+</nav>
+
+<main class="container">
+  <h2>📘 POKéDEX — ALL POKÉMON</h2>
+  <p style="margin-bottom:20px;font-family:'VT323',monospace;font-size:1.1rem;">
+    Browse every Pokémon fetched live from the PokeAPI. Search by name or filter by type.
+  </p>
+
+  <div class="pokedex-controls">
+    <input type="text" id="search-pokedex" placeholder="🔍 Search Pokémon name…" class="search-input">
+    <select id="type-filter">
+      <option value="all">All Types</option>
+      <option value="normal">⬜ Normal</option>
+      <option value="fire">🔥 Fire</option>
+      <option value="water">💧 Water</option>
+      <option value="grass">🌿 Grass</option>
+      <option value="electric">⚡ Electric</option>
+      <option value="ice">❄️ Ice</option>
+      <option value="fighting">🥊 Fighting</option>
+      <option value="poison">☠️ Poison</option>
+      <option value="ground">🌍 Ground</option>
+      <option value="flying">🦅 Flying</option>
+      <option value="psychic">🔮 Psychic</option>
+      <option value="bug">🐛 Bug</option>
+      <option value="rock">🪨 Rock</option>
+      <option value="ghost">👻 Ghost</option>
+      <option value="dragon">🐉 Dragon</option>
+      <option value="dark">🌑 Dark</option>
+      <option value="steel">⚙️ Steel</option>
+      <option value="fairy">✨ Fairy</option>
+    </select>
+  </div>
+
+  <div id="pokedex-grid" class="grid"></div>
+
+  <div style="text-align:center;margin:20px 0;">
+    <button id="load-more-btn" class="btn" style="display:none;">⬇ LOAD MORE POKÉMON</button>
+  </div>
+
+  <!-- Type effectiveness guide -->
+  <div class="type-guide">
+    <h3>📊 TYPE EFFECTIVENESS GUIDE</h3>
+    <div class="type-chart">
+      <div class="type-row"><strong class="type-fire-text">🔥 Fire</strong> → beats Grass, Ice, Bug, Steel | weak to Water, Rock, Ground</div>
+      <div class="type-row"><strong class="type-water-text">💧 Water</strong> → beats Fire, Rock, Ground | weak to Electric, Grass</div>
+      <div class="type-row"><strong class="type-grass-text">🌿 Grass</strong> → beats Water, Ground, Rock | weak to Fire, Ice, Poison, Flying, Bug</div>
+      <div class="type-row"><strong class="type-electric-text">⚡ Electric</strong> → beats Water, Flying | weak to Ground | immune to Ground</div>
+      <div class="type-row"><strong class="type-dark-text">🌑 Dark</strong> → beats Psychic, Ghost | weak to Fighting, Bug, Fairy</div>
+      <div class="type-row"><strong class="type-psychic-text">🔮 Psychic</strong> → beats Fighting, Poison | immune to Dark | weak to Ghost, Bug</div>
+      <div class="type-row"><strong class="type-ghost-text">👻 Ghost</strong> → beats Psychic, Ghost | immune to Normal &amp; Fighting</div>
+      <div class="type-row"><strong class="type-fighting-text">🥊 Fighting</strong> → beats Normal, Ice, Rock, Dark, Steel | weak to Flying, Psychic, Fairy</div>
+      <div class="type-row"><strong class="type-fairy-text">✨ Fairy</strong> → beats Fighting, Dark, Dragon | immune to Dragon | weak to Poison, Steel</div>
+      <div class="type-row"><strong class="type-dragon-text">🐉 Dragon</strong> → beats Dragon | immune to Fairy | weak to Ice, Dragon, Fairy</div>
+      <div class="type-row"><strong class="type-steel-text">⚙️ Steel</strong> → beats Ice, Rock, Fairy | resistant to many types | weak to Fire, Fighting, Ground</div>
+      <div class="type-row"><strong class="type-ice-text">❄️ Ice</strong> → beats Grass, Ground, Flying, Dragon | weak to Fire, Fighting, Rock, Steel</div>
+    </div>
+  </div>
+</main>
+
+<div id="loading-spinner" class="loading hidden">
+  <div class="pokeball-loader"></div>
+  <p>Fetching from PokeAPI…</p>
+</div>
+<div id="error-message" class="error-message hidden"></div>
+
+<script src="api.js"></script>
+<script src="battle.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
